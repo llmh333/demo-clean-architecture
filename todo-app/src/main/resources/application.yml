@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: "jdbc:mysql://localhost:3306/todo_list?createDatabaseIfNotExists=true"
+    username: "root"
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+todo-app:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY}
+      expired:
+        access-token: ${JWT_EXPIRED_ACCESS_TOKEN}
+        refresh-token: ${JWT_EXPIRED_REFRESH_TOKEN}
